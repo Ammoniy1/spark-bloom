@@ -15,8 +15,9 @@ import { useTheme } from '@/theme/useTheme';
 import { themes, type ThemeName } from '@/theme/tokens';
 import type { TabParamList } from '@/navigation/RootTabs';
 import DebugPanel from './DebugPanel';
+import { CustomizeBody } from './CustomizeScreen';
 
-type Section = 'companion' | 'widgets' | 'settings' | 'debug';
+type Section = 'companion' | 'widgets' | 'settings' | 'customize' | 'debug';
 
 const TIMES = ['7:00', '8:00', '9:00', '10:00', '19:00', '20:00', '21:00'];
 const ACTIVITY = [30, 45, 60, 90, 120];
@@ -36,6 +37,7 @@ export default function MoreScreen() {
     companion: 'Companion',
     widgets: 'Widgets',
     settings: 'Settings',
+    customize: 'Customize',
     debug: 'Разработка',
   };
 
@@ -51,6 +53,8 @@ export default function MoreScreen() {
           <Row icon="chat" title="Companion" value="Сообщения от Spark Bloom" onPress={() => setSection('companion')} />
           <Divider />
           <Row icon="widget" title="Widgets Preview" value="На главном экране" onPress={() => setSection('widgets')} />
+          <Divider />
+          <Row icon="customize" title="Customize" value="Скоро" onPress={() => setSection('customize')} />
           <Divider />
           <Row icon="settings" title="Settings" onPress={() => setSection('settings')} />
         </Card>
@@ -74,6 +78,7 @@ export default function MoreScreen() {
       {section === 'companion' && <CompanionSection />}
       {section === 'widgets' && <WidgetsSection />}
       {section === 'settings' && <SettingsSection />}
+      {section === 'customize' && <CustomizeBody />}
       {section === 'debug' && <DebugPanel />}
     </Screen>
   );

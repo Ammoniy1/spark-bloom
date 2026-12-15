@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { Card, Screen, T, TopBar } from '@/components/ui';
+import { Pressable, ScrollView, View } from 'react-native';
+import { Card, T } from '@/components/ui';
 import { CharacterView, useCharacterModal, useCompanion } from '@/components/Character';
 import Icon from '@/components/Icon';
 import { fmt } from '@/lib/format';
@@ -10,26 +9,15 @@ import { useTheme } from '@/theme/useTheme';
 const CATS = ['Outfit', 'Shoes', 'Bag', 'Chain', 'Accessory'];
 
 /** Раздел в разработке: превью-заглушка. */
-export default function CustomizeScreen() {
-  const nav = useNavigation();
+/** Раздел в разработке: превью-заглушка. Открывается из More. */
+export function CustomizeBody() {
   const { t } = useTheme();
   const open = useCharacterModal();
   const { stage, emotion } = useCompanion();
   const [cat, setCat] = useState(CATS[0]);
 
   return (
-    <Screen
-      top={
-        <TopBar
-          title="Customize"
-          left={{ icon: 'back', label: 'Назад', onPress: () => nav.navigate('Home' as never) }}
-          right={{
-            icon: 'dots',
-            label: 'Ещё',
-            onPress: () => Alert.alert('Скоро', 'Это появится в одном из следующих обновлений.'),
-          }}
-        />
-      }>
+    <>
       <Card soft>
         <T v="dim">🚧 Раздел в разработке — скоро здесь можно будет переодеть компаньона.</T>
       </Card>
@@ -81,7 +69,7 @@ export default function CustomizeScreen() {
           </View>
         ))}
       </View>
-    </Screen>
+    </>
   );
 
   function Currency({ icon, value }: { icon: 'diamond' | 'spark'; value: number }) {

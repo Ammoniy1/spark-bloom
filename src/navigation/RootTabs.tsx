@@ -7,15 +7,15 @@ import Icon, { type IconName } from '@/components/Icon';
 import HomeScreen from '@/screens/HomeScreen';
 import ProgressScreen from '@/screens/ProgressScreen';
 import ActivityScreen from '@/screens/ActivityScreen';
-import CustomizeScreen from '@/screens/CustomizeScreen';
+import BattleScreen from '@/screens/BattleScreen';
 import MoreScreen from '@/screens/MoreScreen';
 
 export type TabParamList = {
   Home: undefined;
   Progress: undefined;
   Activity: undefined;
-  Customize: undefined;
-  More: { section?: 'companion' | 'widgets' | 'settings' } | undefined;
+  Battle: undefined;
+  More: { section?: 'companion' | 'widgets' | 'settings' | 'customize' } | undefined;
 };
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -24,7 +24,7 @@ const ICONS: Record<keyof TabParamList, IconName> = {
   Home: 'home',
   Progress: 'progress',
   Activity: 'activity',
-  Customize: 'customize',
+  Battle: 'flame',
   More: 'more',
 };
 
@@ -47,7 +47,7 @@ export default function RootTabs() {
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Progress" component={ProgressScreen} />
       <Tab.Screen name="Activity" component={ActivityScreen} />
-      <Tab.Screen name="Customize" component={CustomizeScreen} />
+      <Tab.Screen name="Battle" component={BattleScreen} />
       <Tab.Screen name="More" component={MoreScreen} />
     </Tab.Navigator>
   );
