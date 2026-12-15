@@ -42,7 +42,7 @@ function init() {
 
 export function fb() {
   init();
-  if (!auth || !db) throw new Error('Firebase не настроен');
+  if (!auth || !db) throw new Error('Firebase is not configured');
   return { auth, db };
 }
 

@@ -153,15 +153,15 @@ class SparkBloomGlanceWidget : GlanceAppWidget() {
 
     @Composable
     private fun Large(s: WidgetState, c: Palette) {
-        val nf = NumberFormat.getIntegerInstance(Locale("ru", "RU"))
+        val nf = NumberFormat.getIntegerInstance(Locale.US)
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = GlanceModifier.fillMaxSize()) {
             Box(modifier = GlanceModifier.defaultWeight(), contentAlignment = Alignment.Center) {
                 Character(s, 140)
             }
             Spacer(GlanceModifier.height(8.dp))
-            Line(R.drawable.ic_widget_diamond, c.accent, "${nf.format(s.steps)} шагов сегодня", c)
-            Line(R.drawable.ic_widget_flame, c.flame, "${s.streak} дней подряд", c)
-            Line(R.drawable.ic_widget_spark, c.accent, "${s.pct}% до след. стадии", c)
+            Line(R.drawable.ic_widget_diamond, c.accent, "${nf.format(s.steps)} steps today", c)
+            Line(R.drawable.ic_widget_flame, c.flame, "${s.streak}-day streak", c)
+            Line(R.drawable.ic_widget_spark, c.accent, "${s.pct}% to next stage", c)
         }
     }
 

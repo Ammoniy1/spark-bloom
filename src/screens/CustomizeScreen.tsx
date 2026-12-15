@@ -19,7 +19,7 @@ export function CustomizeBody() {
   return (
     <>
       <Card soft>
-        <T v="dim">🚧 Раздел в разработке — скоро здесь можно будет переодеть компаньона.</T>
+        <T v="dim">🚧 Coming soon — you’ll be able to dress up your companion here.</T>
       </Card>
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10 }}>
         <Currency icon="diamond" value={1450} />

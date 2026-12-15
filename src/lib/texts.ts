@@ -3,38 +3,38 @@ import type { Emotion, Stage } from './sparkLogic';
 /** Реплики компаньона. На главной всегда показывается фраза с индексом 0. */
 export const PHRASES: Record<Emotion, string[]> = {
   sad: [
-    'Сегодня мне немного темно… Пройдёмся вместе?',
-    'Даже короткая прогулка зажжёт пару искорок.',
-    'Я подожду. Но с тобой светлее.',
+    'It feels a little dark in here today… Walk with me?',
+    'Even a short walk lights up a few sparks.',
+    'I’ll wait. But it’s brighter with you.',
   ],
   sleepy: [
-    'Я ещё сонный… Ещё немного шагов — и проснусь!',
-    'Чувствую, как внутри теплеет. Продолжай!',
-    'Зеваю, но свечусь. Ещё чуть-чуть?',
+    'Still sleepy… A few more steps and I’ll wake up!',
+    'I can feel it warming up inside. Keep going!',
+    'Yawning, but glowing. Just a bit more?',
   ],
   happy: [
-    'Мне так хорошо! Мы отлично идём сегодня.',
-    'Свет внутри становится ярче. Спасибо!',
-    'Ещё пара шагов — и я засияю по-настоящему.',
+    'I feel great! We’re doing awesome today.',
+    'The light inside is getting brighter. Thank you!',
+    'A few more steps and I’ll really shine.',
   ],
   energetic: [
-    'Я сияю! Сегодня мы — молния!',
-    'Столько энергии, что трещины поют!',
-    'Вот это день! Завтра повторим?',
+    'I’m shining! Today we’re lightning!',
+    'So much energy my cracks are singing!',
+    'What a day! Same again tomorrow?',
   ],
 };
 
 export const MOOD_RU: Record<Emotion, string> = {
-  happy: 'Бодрое настроение',
-  sad: 'Немного грустит',
-  sleepy: 'Сонное настроение',
-  energetic: 'Полон энергии',
+  happy: 'In a good mood',
+  sad: 'A little down',
+  sleepy: 'Feeling sleepy',
+  energetic: 'Full of energy',
 };
 
 export const STAGE_DESC: Record<Stage, string> = {
-  ember: 'Первые искры пробиваются сквозь оболочку.',
-  spark: 'Свет разгорается по всей голове.',
-  glow: 'Свечение разливается по всему телу.',
-  blaze: 'Оболочка начинает откалываться.',
-  nova: 'Чистый свет. Ты дошёл до вершины.',
+  ember: 'The first sparks break through the shell.',
+  spark: 'The light spreads across the whole head.',
+  glow: 'The glow flows through the whole body.',
+  blaze: 'The shell starts to break away.',
+  nova: 'Pure light. You’ve reached the top.',
 };

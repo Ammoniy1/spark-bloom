@@ -40,12 +40,12 @@ export default function GoalEditor({
   return (
     <View style={{ gap: 18 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        {round({ icon: 'minus', label: 'Уменьшить', onPress: () => set(value - GOAL_STEP) })}
+        {round({ icon: 'minus', label: 'Decrease', onPress: () => set(value - GOAL_STEP) })}
         <View style={{ alignItems: 'center' }}>
           <T v="big">{fmt(value)}</T>
-          <T v="mono">шагов в день</T>
+          <T v="mono">steps per day</T>
         </View>
-        {round({ icon: 'plus', label: 'Увеличить', onPress: () => set(value + GOAL_STEP) })}
+        {round({ icon: 'plus', label: 'Increase', onPress: () => set(value + GOAL_STEP) })}
       </View>
       <Slider
         minimumValue={GOAL_MIN}

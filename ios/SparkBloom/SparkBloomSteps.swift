@@ -26,7 +26,7 @@ class SparkBloomSteps: NSObject {
                      resolver resolve: @escaping RCTPromiseResolveBlock,
                      rejecter reject: @escaping RCTPromiseRejectBlock) {
     guard CMPedometer.isStepCountingAvailable() else {
-      reject("unavailable", "Счётчик шагов недоступен на этом устройстве", nil)
+      reject("unavailable", "Step counting is not available on this device", nil)
       return
     }
     let cal = Calendar.current
@@ -56,7 +56,7 @@ class SparkBloomSteps: NSObject {
 
     group.notify(queue: .global()) {
       if let e = firstError as NSError?, e.domain == CMErrorDomain, e.code == Int(CMErrorMotionActivityNotAuthorized.rawValue) {
-        reject("denied", "Нет доступа к «Движению и фитнесу»", e)
+        reject("denied", "No access to Motion & Fitness", e)
       } else {
         resolve(results)
       }

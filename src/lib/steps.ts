@@ -19,7 +19,7 @@ const Native: StepsModule | undefined = NativeModules.SparkBloomSteps;
 /** Есть ли вообще нативный источник шагов (в веб-версии и тестах — нет). */
 export const hasStepsSource = !!Native;
 
-export const stepsSourceName = Platform.OS === 'ios' ? 'Датчик движения iPhone' : 'Health Connect';
+export const stepsSourceName = Platform.OS === 'ios' ? 'iPhone motion sensor' : 'Health Connect';
 
 export async function stepsAvailable(): Promise<boolean> {
   try {

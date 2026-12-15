@@ -71,7 +71,7 @@ export const useSocial = create<SocialState>()((set, get) => ({
     set({ status: 'loading' });
     try {
       const me = await ensureProfile(name);
-      if (!me) throw new Error('Нет входа');
+      if (!me) throw new Error('Not signed in');
       set({ me });
       await uploadDays(me.uid, myDays());
       subs.splice(0).forEach(u => u());
@@ -163,19 +163,19 @@ function fakeDays(seed: number, scale: number): Days {
 }
 
 function demoData(name: string) {
-  const me: Profile = { uid: 'me', name: name || 'Я', code: 'SPRK42' };
+  const me: Profile = { uid: 'me', name: name || 'Me', code: 'SPRK42' };
   const players: Record<string, Player> = {
     me: { uid: 'me', name: me.name, days: myDays() },
-    masha: { uid: 'masha', name: 'Маша', days: fakeDays(11, 9000) },
-    dima: { uid: 'dima', name: 'Дима', days: fakeDays(29, 7000) },
-    lev: { uid: 'lev', name: 'Лёва', days: fakeDays(47, 11000) },
-    nina: { uid: 'nina', name: 'Нина', days: fakeDays(83, 6000) },
+    masha: { uid: 'masha', name: 'Mia', days: fakeDays(11, 9000) },
+    dima: { uid: 'dima', name: 'Dan', days: fakeDays(29, 7000) },
+    lev: { uid: 'lev', name: 'Leo', days: fakeDays(47, 11000) },
+    nina: { uid: 'nina', name: 'Nina', days: fakeDays(83, 6000) },
   };
   return {
     me,
     players,
     friends: ['masha', 'dima', 'lev', 'nina'],
-    leagues: [{ id: 'l1', name: 'Друзья с района', code: 'LIGA77', owner: 'me', members: ['me', 'masha', 'dima', 'lev', 'nina'] }],
-    battles: [{ id: 'b1', name: 'Неделя огня', teamA: ['me', 'masha'], teamB: ['dima', 'lev'], week: '' }],
+    leagues: [{ id: 'l1', name: 'Neighborhood crew', code: 'LIGA77', owner: 'me', members: ['me', 'masha', 'dima', 'lev', 'nina'] }],
+    battles: [{ id: 'b1', name: 'Fire Week', teamA: ['me', 'masha'], teamB: ['dima', 'lev'], week: '' }],
   };
 }

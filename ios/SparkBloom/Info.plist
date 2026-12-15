@@ -9,7 +9,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Spark Bloom</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Spark Bloom считает твои шаги и отличает бег от ходьбы, чтобы компаньон рос и начислялись очки в батлах.</string>
+	<string>Spark Bloom counts your steps and tells running from walking so your companion can grow and you earn battle points.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

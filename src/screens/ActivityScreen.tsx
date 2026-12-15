@@ -51,20 +51,20 @@ export default function ActivityScreen() {
 
   const chart =
     period === 'day'
-      ? { title: 'Шаги в течение дня', values: todayBars(steps), axis: ['0', '6', '12', '18', '24'], goal: undefined, last: false }
+      ? { title: 'Steps through the day', values: todayBars(steps), axis: ['0', '6', '12', '18', '24'], goal: undefined, last: false }
       : period === 'week'
-        ? { title: 'Шаги за 7 дней', values: days, axis: weekAxis(), goal, last: true }
-        : { title: 'Шаги по дням месяца', values: days, axis: ['1', '10', '20', '30'], goal, last: true };
+        ? { title: 'Steps, last 7 days', values: days, axis: weekAxis(), goal, last: true }
+        : { title: 'Steps by day, this month', values: days, axis: ['1', '10', '20', '30'], goal, last: true };
 
   return (
     <Screen
       top={
         <TopBar
           title="Activity"
-          left={{ icon: 'back', label: 'Назад', onPress: () => nav.navigate('Home' as never) }}
+          left={{ icon: 'back', label: 'Back', onPress: () => nav.navigate('Home' as never) }}
           right={{
             icon: 'calendar',
-            label: 'Сменить период',
+            label: 'Change period',
             onPress: () => setPeriod(p => ORDER[(ORDER.indexOf(p) + 1) % ORDER.length]),
           }}
         />
@@ -73,32 +73,32 @@ export default function ActivityScreen() {
         value={period}
         onChange={setPeriod}
         options={[
-          { key: 'day', label: 'Сегодня' },
-          { key: 'week', label: 'Неделя' },
-          { key: 'month', label: 'Месяц' },
+          { key: 'day', label: 'Today' },
+          { key: 'week', label: 'Week' },
+          { key: 'month', label: 'Month' },
         ]}
       />
       <View style={{ alignItems: 'center', paddingVertical: 8 }}>
         <Ring value={center / goal}>
           <T v="display">{fmt(center)}</T>
-          <T v="mono">{period === 'day' ? 'Шагов' : 'Средн. в день'}</T>
-          <T v="dim" style={{ marginTop: 2 }}>Цель {fmt(goal)}</T>
+          <T v="mono">{period === 'day' ? 'Steps' : 'Daily avg'}</T>
+          <T v="dim" style={{ marginTop: 2 }}>Goal {fmt(goal)}</T>
         </Ring>
       </View>
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Stat icon="pin" value={fmt(km, 1)} unit="км" />
-        <Stat icon="flame" value={fmt(kcal)} unit="ккал" />
+        <Stat icon="pin" value={fmt(km, 1)} unit="km" />
+        <Stat icon="flame" value={fmt(kcal)} unit="kcal" />
         <Stat
           icon="clock"
           value={period === 'month' ? fmt(min / 60, 1) : fmt(min)}
-          unit={period === 'month' ? 'ч' : 'мин'}
+          unit={period === 'month' ? 'h' : 'min'}
         />
       </View>
       {period === 'day' && (
         <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Split label="Ходьба" value={fmt(Math.max(0, steps - runSteps))} />
-          <Split label="Бег" value={fmt(runSteps)} />
-          <Split label="Очки" value={fmt(pointsFor(steps, runSteps))} accent />
+          <Split label="Walk" value={fmt(Math.max(0, steps - runSteps))} />
+          <Split label="Run" value={fmt(runSteps)} />
+          <Split label="Points" value={fmt(pointsFor(steps, runSteps))} accent />
         </Card>
       )}
       <Card style={{ gap: 14 }}>
@@ -128,7 +128,7 @@ export default function ActivityScreen() {
   }
 }
 
-const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const WD = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
 /** Подписи последних 7 дней, сегодня — последним. */
 function weekAxis(): string[] {

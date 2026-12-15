@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Backdrop, Button, Card, T } from '@/components/ui';
 import { CharacterView } from '@/components/Character';
 import GoalEditor from '@/components/GoalEditor';
+import { fmt } from '@/lib/format';
 import Icon, { type IconName } from '@/components/Icon';
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/theme/useTheme';
@@ -43,29 +44,29 @@ export default function OnboardingScreen() {
           <CharacterView height={300} stage="ember" emotion="happy" />
           <T v="display" style={styles.c}>Spark Bloom</T>
           <T v="dim" style={[styles.c, { fontSize: 15, lineHeight: 22 }]}>
-            Твой компаньон, который светится ярче с каждым шагом. Ходи каждый день — и
-            увидишь, как из искры рождается сияние.
+            Your companion glows brighter with every step. Walk every day and watch a
+            spark grow into a radiant light.
           </T>
         </View>
       );
-      action = <Button label="Начать" onPress={next} />;
+      action = <Button label="Get started" onPress={next} />;
       break;
     case 1:
       content = (
         <View style={{ gap: 14 }}>
-          <T v="display">Создай профиль</T>
-          <T v="dim">Так компаньон будет знать, как к тебе обращаться.</T>
-          <T v="mono" style={{ marginTop: 8 }}>Имя</T>
+          <T v="display">Create your profile</T>
+          <T v="dim">So your companion knows what to call you.</T>
+          <T v="mono" style={{ marginTop: 8 }}>Name</T>
           <TextInput
             value={s.name}
             onChangeText={s.setName}
-            placeholder="Как тебя зовут?"
+            placeholder="What’s your name?"
             placeholderTextColor={t.textDim}
             style={[styles.input, input]}
             autoFocus
             returnKeyType="next"
           />
-          <T v="mono">Email · необязательно</T>
+          <T v="mono">Email · optional</T>
           <TextInput
             value={s.email}
             onChangeText={s.setEmail}
@@ -77,13 +78,13 @@ export default function OnboardingScreen() {
           />
         </View>
       );
-      action = <Button label="Дальше" onPress={next} disabled={!s.name.trim()} />;
+      action = <Button label="Next" onPress={next} disabled={!s.name.trim()} />;
       break;
     case 2:
       content = (
         <View style={{ gap: 14 }}>
-          <T v="display">Внешний вид</T>
-          <T v="dim">Тему можно поменять позже в настройках.</T>
+          <T v="display">Appearance</T>
+          <T v="dim">You can change the theme later in Settings.</T>
           <View style={{ flexDirection: 'row', gap: 12, marginTop: 8 }}>
             {(['dark', 'light'] as ThemeName[]).map(name => (
               <ThemeCard key={name} name={name} on={s.theme === name} onPress={() => s.setTheme(name)} />
@@ -91,45 +92,45 @@ export default function OnboardingScreen() {
           </View>
         </View>
       );
-      action = <Button label="Дальше" onPress={next} />;
+      action = <Button label="Next" onPress={next} />;
       break;
     case 3:
       content = (
         <View style={{ gap: 14 }}>
-          <T v="display">Дневная цель</T>
-          <T v="dim">Выполняй цель каждый день — так растёт серия и разгорается свет.</T>
+          <T v="display">Daily goal</T>
+          <T v="dim">Hit your goal every day to grow your streak and your light.</T>
           <Card style={{ marginTop: 8 }}>
             <GoalEditor value={s.goal} onChange={s.setGoal} />
           </Card>
         </View>
       );
-      action = <Button label="Дальше" onPress={next} />;
+      action = <Button label="Next" onPress={next} />;
       break;
     case 4:
       content = (
         <View style={{ gap: 14 }}>
-          <T v="display">Коротко о главном</T>
-          <Point icon="spark" title="Путь света"
-            text="5 стадий: Ember, Spark, Glow, Blaze, Nova. Каждый день с выполненной целью продлевает серию, пропуск — обнуляет." />
-          <Point icon="chat" title="Твой компаньон"
-            text="Его настроение зависит от шагов за сегодня: от грустного до полного энергии." />
-          <Point icon="widget" title="Виджет на экране"
-            text="Добавь виджет Spark Bloom на главный экран, чтобы видеть компаньона без входа в приложение." />
+          <T v="display">The essentials</T>
+          <Point icon="spark" title="Path of light"
+            text="5 stages: Ember, Spark, Glow, Blaze, Nova. Every day you hit your goal extends your streak; missing a day resets it." />
+          <Point icon="chat" title="Your companion"
+            text="Its mood follows your steps today, from a little down to full of energy." />
+          <Point icon="widget" title="Home Screen widget"
+            text="Add the Spark Bloom widget to your Home Screen to see your companion without opening the app." />
         </View>
       );
-      action = <Button label="Дальше" onPress={next} />;
+      action = <Button label="Next" onPress={next} />;
       break;
     default:
       content = (
         <View style={styles.center}>
           <CharacterView height={300} stage="spark" emotion="energetic" />
-          <T v="display" style={styles.c}>{`Всё готово, ${s.name.trim()}!`}</T>
+          <T v="display" style={styles.c}>{`You’re all set, ${s.name.trim()}!`}</T>
           <T v="dim" style={[styles.c, { fontSize: 15 }]}>
-            Цель на день — {s.goal.toLocaleString('ru-RU')} шагов. Пойдём?
+            Your daily goal is {fmt(s.goal)} steps. Let’s go!
           </T>
         </View>
       );
-      action = <Button label="Перейти в приложение" onPress={s.finishOnboarding} />;
+      action = <Button label="Open the app" onPress={s.finishOnboarding} />;
   }
 
   return (
@@ -143,7 +144,7 @@ export default function OnboardingScreen() {
           disabled={step === 0}
           hitSlop={10}
           style={{ opacity: step === 0 ? 0 : 1 }}
-          accessibilityLabel="Назад">
+          accessibilityLabel="Back">
           <Icon name="back" color={t.text} />
         </Pressable>
         <View style={{ flex: 1, flexDirection: 'row', gap: 6 }}>
@@ -193,7 +194,7 @@ function ThemeCard({ name, on, onPress }: { name: ThemeName; on: boolean; onPres
         <View style={{ height: 16, width: '55%', borderRadius: 8, backgroundColor: p.accent, marginTop: 'auto' }} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <T style={{ fontWeight: '600' }}>{name === 'dark' ? 'Тёмная' : 'Светлая'}</T>
+        <T style={{ fontWeight: '600' }}>{name === 'dark' ? 'Dark' : 'Light'}</T>
         {on && <Icon name="check" color={t.accent} size={18} />}
       </View>
     </Pressable>

@@ -67,7 +67,7 @@ export async function ensureProfile(name: string): Promise<Profile | null> {
   let code = makeCode();
   for (let i = 0; i < 5 && (await getDoc(doc(db, 'codes', code))).exists(); i++) code = makeCode();
   const b = writeBatch(db);
-  b.set(ref, { name: name || 'Друг', code, updatedAt: serverTimestamp() });
+  b.set(ref, { name: name || 'Friend', code, updatedAt: serverTimestamp() });
   b.set(doc(db, 'codes', code), { uid: user.uid });
   await b.commit();
   return { uid: user.uid, name, code };
@@ -109,7 +109,7 @@ export async function loadPlayer(uid: string): Promise<Player> {
     const v = x.data();
     days[x.id] = { steps: v.steps ?? 0, runSteps: v.runSteps ?? 0, togetherSteps: v.togetherSteps ?? 0 };
   });
-  return { uid, name: (p.data()?.name as string) ?? 'Друг', days };
+  return { uid, name: (p.data()?.name as string) ?? 'Friend', days };
 }
 
 export function watchFriends(me: string, cb: (ids: string[]) => void): Unsubscribe {

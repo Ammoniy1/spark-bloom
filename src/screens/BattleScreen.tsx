@@ -33,23 +33,23 @@ export default function BattleScreen() {
       {s.mode === 'demo' && (
         <Card soft>
           <T v="dim">
-            Демо: это примерные друзья, чтобы было видно, как всё работает. Когда подключим сервер,
-            здесь появятся настоящие.
+            Demo: these are sample friends so you can see how it works. Real friends appear once
+            the app is connected to the server.
           </T>
         </Card>
       )}
       {s.status === 'error' && (
         <Card soft>
-          <T v="dim">{`Не получилось подключиться: ${s.error ?? ''}`}</T>
+          <T v="dim">{`Couldn’t connect: ${s.error ?? ''}`}</T>
         </Card>
       )}
       <Segmented<Tab>
         value={tab}
         onChange={setTab}
         options={[
-          { key: 'friends', label: 'Друзья' },
-          { key: 'league', label: 'Лига' },
-          { key: 'teams', label: 'Команды' },
+          { key: 'friends', label: 'Friends' },
+          { key: 'league', label: 'League' },
+          { key: 'teams', label: 'Teams' },
         ]}
       />
       {tab === 'friends' && <Friends />}
@@ -86,10 +86,10 @@ function Friends() {
   );
 
   const add = async () => {
-    if (s.mode === 'demo') return setMsg('В демо добавлять нельзя — нужен сервер.');
+    if (s.mode === 'demo') return setMsg('Adding friends isn’t available in the demo.');
     const r = await s.addFriend(code);
     setMsg(
-      r === 'ok' ? 'Друг добавлен!' : r === 'notfound' ? 'Такого кода нет' : r === 'self' ? 'Это твой код 🙂' : 'Ошибка сети',
+      r === 'ok' ? 'Friend added!' : r === 'notfound' ? 'No one has that code' : r === 'self' ? 'That’s your own code 🙂' : 'Network error',
     );
     if (r === 'ok') setCode('');
   };
@@ -99,16 +99,16 @@ function Friends() {
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View>
-            <T v="mono">Твой код</T>
+            <T v="mono">Your code</T>
             <T v="display" style={{ letterSpacing: 3 }}>{s.me?.code ?? '······'}</T>
           </View>
           <Button
             kind="ghost"
-            label="Отправить"
+            label="Share"
             style={{ paddingHorizontal: 16, paddingVertical: 10 }}
             onPress={() =>
               s.me &&
-              Share.share({ message: `Добавь меня в Spark Bloom! Мой код: ${s.me.code}` }).catch(() => {})
+              Share.share({ message: `Add me on Spark Bloom! My code: ${s.me.code}` }).catch(() => {})
             }
           />
         </View>
@@ -117,7 +117,7 @@ function Friends() {
           <TextInput
             value={code}
             onChangeText={v => setCode(v.toUpperCase())}
-            placeholder="Код друга"
+            placeholder="Friend’s code"
             placeholderTextColor={t.textDim}
             autoCapitalize="characters"
             maxLength={6}
@@ -134,27 +134,27 @@ function Friends() {
               letterSpacing: 2,
             }}
           />
-          <Button label="Добавить" onPress={add} disabled={code.length < 6} style={{ paddingHorizontal: 18 }} />
+          <Button label="Add" onPress={add} disabled={code.length < 6} style={{ paddingHorizontal: 18 }} />
         </View>
         {msg ? <T v="dim">{msg}</T> : null}
       </Card>
 
       {rows.length === 0 && (
-        <T v="dim" style={{ textAlign: 'center' }}>Пока нет друзей. Отправь свой код или введи код друга.</T>
+        <T v="dim" style={{ textAlign: 'center' }}>No friends yet. Share your code or enter a friend’s code.</T>
       )}
       {rows.map(({ f, streak, risk, points }) => (
         <Card key={f.uid} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Avatar name={f.name} />
           <View style={{ flex: 1, gap: 2 }}>
             <T v="h2">{f.name}</T>
-            <T v="dim">{`Сегодня ${fmt(f.days[today]?.steps ?? 0)} шагов · ${fmt(points)} очк. за неделю`}</T>
+            <T v="dim">{`Today ${fmt(f.days[today]?.steps ?? 0)} steps · ${fmt(points)} pts this week`}</T>
             {streak > 0 && (risk.me || risk.friend) && (
               <T v="dim" color={t.flame}>
                 {risk.me && risk.friend
-                  ? 'Огонёк погаснет — вам обоим нужно пройтись'
+                  ? 'Your flame will go out — you both need to walk'
                   : risk.me
-                    ? `Пройди ещё ${fmt(FRIEND_STREAK_MIN_STEPS - (me?.days[today]?.steps ?? 0))} шагов, чтобы огонёк жил`
-                    : `${f.name} ещё не дошёл(ла) до 3 000 шагов`}
+                    ? `Walk ${fmt(FRIEND_STREAK_MIN_STEPS - (me?.days[today]?.steps ?? 0))} more steps to keep the flame alive`
+                    : `${f.name} hasn’t reached 3,000 steps yet`}
               </T>
             )}
           </View>
@@ -165,7 +165,7 @@ function Friends() {
         </Card>
       ))}
       <T v="dim" style={{ textAlign: 'center' }}>
-        {`🔥 растёт каждый день, когда вы оба прошли от ${fmt(FRIEND_STREAK_MIN_STEPS)} шагов`}
+        {`🔥 grows every day you both walk at least ${fmt(FRIEND_STREAK_MIN_STEPS)} steps`}
       </T>
     </>
   );
@@ -191,7 +191,7 @@ function Leagues() {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
               <View style={{ flex: 1 }}>
                 <T v="title">{l.name}</T>
-                <T v="dim">{left === 0 ? 'Последний день недели!' : `До конца недели ${left} дн. · код ${l.code}`}</T>
+                <T v="dim">{left === 0 ? 'Last day of the week!' : `${left} ${left === 1 ? 'day' : 'days'} left · code ${l.code}`}</T>
               </View>
             </View>
             {table.map((r, i) => {
@@ -209,7 +209,7 @@ function Leagues() {
                   }}>
                   <T v="h2" style={{ width: 22 }} color={i === 0 ? t.flame : t.textDim}>{i + 1}</T>
                   <Avatar name={r.name} small />
-                  <T style={{ flex: 1, fontWeight: mine ? '700' : '400' }}>{mine ? `${r.name} (ты)` : r.name}</T>
+                  <T style={{ flex: 1, fontWeight: mine ? '700' : '400' }}>{mine ? `${r.name} (you)` : r.name}</T>
                   <T v="h2" color={mine ? t.accent : t.text}>{fmt(r.points)}</T>
                 </View>
               );
@@ -218,28 +218,28 @@ function Leagues() {
         );
       })}
       <Card style={{ gap: 10 }}>
-        <T v="h2">Новая лига</T>
-        <Field value={name} onChange={setName} placeholder="Название, например «Офис»" />
+        <T v="h2">New league</T>
+        <Field value={name} onChange={setName} placeholder="Name, e.g. “Office”" />
         <Button
-          label="Создать"
+          label="Create"
           disabled={!name.trim()}
           onPress={async () => {
-            if (s.mode === 'demo') return setMsg('В демо создавать нельзя — нужен сервер.');
+            if (s.mode === 'demo') return setMsg('Creating leagues isn’t available in the demo.');
             await s.newLeague(name.trim());
             setName('');
-            setMsg('Лига создана — отправь друзьям её код');
+            setMsg('League created — share its code with friends');
           }}
         />
         <Divider />
-        <T v="h2">Вступить по коду</T>
-        <Field value={code} onChange={v => setCode(v.toUpperCase())} placeholder="Код лиги" />
+        <T v="h2">Join with a code</T>
+        <Field value={code} onChange={v => setCode(v.toUpperCase())} placeholder="League code" />
         <Button
           kind="ghost"
-          label="Вступить"
+          label="Join"
           disabled={code.length < 6}
           onPress={async () => {
-            if (s.mode === 'demo') return setMsg('В демо вступать нельзя — нужен сервер.');
-            setMsg((await s.enterLeague(code)) ? 'Ты в лиге!' : 'Лига с таким кодом не найдена');
+            if (s.mode === 'demo') return setMsg('Joining isn’t available in the demo.');
+            setMsg((await s.enterLeague(code)) ? 'You’re in!' : 'No league with that code');
             setCode('');
           }}
         />
@@ -281,7 +281,7 @@ function Teams() {
           <Card key={b.id} style={{ gap: 12 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <T v="title">{b.name}</T>
-              <T v="dim">{left === 0 ? 'Финал сегодня' : `ещё ${left} дн.`}</T>
+              <T v="dim">{left === 0 ? 'Final day' : `${left} ${left === 1 ? 'day' : 'days'} left`}</T>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <TeamSide players={A} score={a} lead={a >= bb} />
@@ -290,18 +290,18 @@ function Teams() {
             </View>
             <ProgressBar value={share} height={8} />
             <T v="dim" style={{ textAlign: 'center' }}>
-              {a === bb ? 'Ничья — всё решат следующие шаги' : a > bb ? `Вы впереди на ${fmt(a - bb)} очк.` : `Отстаёте на ${fmt(bb - a)} очк.`}
+              {a === bb ? 'It’s a tie — the next steps decide it' : a > bb ? `You’re ahead by ${fmt(a - bb)} pts` : `You’re behind by ${fmt(bb - a)} pts`}
             </T>
           </Card>
         );
       })}
 
       <Card style={{ gap: 10 }}>
-        <T v="h2">Новый командный батл на неделю</T>
-        <T v="dim">Выбери напарника, затем двух соперников.</T>
+        <T v="h2">New weekly team battle</T>
+        <T v="dim">Pick a teammate, then two rivals.</T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {friends.map(f => {
-            const role = pick.partner === f.uid ? 'напарник' : pick.rivals.includes(f.uid) ? 'соперник' : '';
+            const role = pick.partner === f.uid ? 'teammate' : pick.rivals.includes(f.uid) ? 'rival' : '';
             return (
               <Pressable
                 key={f.uid}
@@ -311,8 +311,8 @@ function Teams() {
                   paddingVertical: 8,
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: role ? (role === 'напарник' ? t.accent : t.flame) : t.cardBorder,
-                  backgroundColor: role ? (role === 'напарник' ? t.accent : t.flame) + '22' : t.card2,
+                  borderColor: role ? (role === 'teammate' ? t.accent : t.flame) : t.cardBorder,
+                  backgroundColor: role ? (role === 'teammate' ? t.accent : t.flame) + '22' : t.card2,
                 }}>
                 <T style={{ fontWeight: '600' }}>{role ? `${f.name} · ${role}` : f.name}</T>
               </Pressable>
@@ -320,13 +320,13 @@ function Teams() {
           })}
         </View>
         <Button
-          label="Начать батл"
+          label="Start battle"
           disabled={!pick.partner || pick.rivals.length < 2}
           onPress={async () => {
-            if (s.mode === 'demo') return setMsg('В демо начать нельзя — нужен сервер.');
-            await s.newBattle('Командный батл', pick.partner!, pick.rivals as [string, string]);
+            if (s.mode === 'demo') return setMsg('Battles aren’t available in the demo.');
+            await s.newBattle('Team battle', pick.partner!, pick.rivals as [string, string]);
             setPick({ rivals: [] });
-            setMsg('Батл начался! Итоги — в воскресенье вечером.');
+            setMsg('Battle on! Results on Sunday night.');
           }}
         />
         {msg ? <T v="dim">{msg}</T> : null}
@@ -355,8 +355,8 @@ function TeamSide({ players, score, lead, right }: { players: Player[]; score: n
 function PointsInfo() {
   return (
     <Card soft style={{ gap: 4 }}>
-      <T v="mono">Как считаются очки</T>
-      <T v="dim">{`Ходьба — ${POINTS.walk}, бег — ${POINTS.run}, прогулка вместе — ${POINTS.together} очка за каждые ${POINTS.per} шагов. Неделя — с понедельника по воскресенье.`}</T>
+      <T v="mono">How points work</T>
+      <T v="dim">{`Walking — ${POINTS.walk}, running — ${POINTS.run}, walking together — ${POINTS.together} points per ${POINTS.per} steps. Weeks run Monday to Sunday.`}</T>
     </Card>
   );
 }

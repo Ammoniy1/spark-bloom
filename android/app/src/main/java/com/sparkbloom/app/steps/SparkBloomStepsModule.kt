@@ -75,12 +75,12 @@ class SparkBloomStepsModule(private val ctx: ReactApplicationContext) : ReactCon
 
     @ReactMethod
     fun getDays(days: Double, promise: Promise) {
-        if (!available()) return promise.reject("unavailable", "Health Connect не установлен")
+        if (!available()) return promise.reject("unavailable", "Health Connect is not installed")
         scope.launch {
             try {
                 val c = client()
                 if (!c.permissionController.getGrantedPermissions().containsAll(permissions)) {
-                    return@launch promise.reject("denied", "Нет доступа к Health Connect")
+                    return@launch promise.reject("denied", "No access to Health Connect")
                 }
                 val zone = ZoneId.systemDefault()
                 val now = Instant.now()

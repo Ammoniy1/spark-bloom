@@ -18,14 +18,14 @@ export default function DebugPanel() {
         value={s.dataSource}
         onChange={v => s.setSettings({ dataSource: v })}
         options={[
-          { key: 'sensor', label: 'Настоящие шаги' },
-          { key: 'manual', label: 'Вручную' },
+          { key: 'sensor', label: 'Real steps' },
+          { key: 'manual', label: 'Manual' },
         ]}
       />
       <Card style={{ gap: 10 }}>
-        <T v="mono">{s.dataSource === 'sensor' ? `Шаги сегодня · ${s.stepsStatus}` : 'Шаги сегодня · вручную'}</T>
+        <T v="mono">{s.dataSource === 'sensor' ? `Steps today · ${s.stepsStatus}` : 'Steps today · manual'}</T>
         <T v="display">{fmt(s.steps)}</T>
-        <T v="dim">{`из них бег: ${fmt(s.runSteps)} · очки: ${pointsFor(s.steps, s.runSteps)}`}</T>
+        <T v="dim">{`running: ${fmt(s.runSteps)} · points: ${pointsFor(s.steps, s.runSteps)}`}</T>
         <Slider
           disabled={s.dataSource === 'sensor'}
           minimumValue={0}
@@ -39,7 +39,7 @@ export default function DebugPanel() {
         />
       </Card>
       <Card style={{ gap: 10 }}>
-        <T v="mono">Серия, дней</T>
+        <T v="mono">Streak, days</T>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Button kind="ghost" label="−" style={{ flex: 1 }} onPress={() => s.setStreak(s.streak - 1)} />
           <T v="display" style={{ minWidth: 60, textAlign: 'center' }}>{s.streak}</T>
@@ -50,26 +50,26 @@ export default function DebugPanel() {
         value={s.theme}
         onChange={s.setTheme}
         options={[
-          { key: 'dark', label: 'Тёмная' },
-          { key: 'light', label: 'Светлая' },
+          { key: 'dark', label: 'Dark' },
+          { key: 'light', label: 'Light' },
         ]}
       />
       <Card soft style={{ gap: 4 }}>
-        <T v="mono">Состояние</T>
-        <T>{`Стадия: ${STAGE_TITLE[getStage(s.streak)]} · ${progressPct(s.streak)}%`}</T>
-        <T>{`Настроение: ${getEmotion(s.steps)}`}</T>
-        <T>{`Цель: ${fmt(s.goal)} · дата: ${s.lastActiveDateISO ?? '—'}`}</T>
+        <T v="mono">State</T>
+        <T>{`Stage: ${STAGE_TITLE[getStage(s.streak)]} · ${progressPct(s.streak)}%`}</T>
+        <T>{`Mood: ${getEmotion(s.steps)}`}</T>
+        <T>{`Goal: ${fmt(s.goal)} · date: ${s.lastActiveDateISO ?? '—'}`}</T>
       </Card>
       <Button
-        label="Симулировать новый день"
+        label="Simulate a new day"
         onPress={() => {
           const before = s.streak;
           s.simulateNewDay();
           const after = useAppStore.getState().streak;
-          Alert.alert('Новый день', after > before ? `Цель выполнена — серия ${after}` : 'Цель не выполнена — серия сброшена');
+          Alert.alert('New day', after > before ? `Goal met — streak ${after}` : 'Goal missed — streak reset');
         }}
       />
-      <Button kind="danger" label="Сбросить всё" onPress={s.resetAll} />
+      <Button kind="danger" label="Reset everything" onPress={s.resetAll} />
     </>
   );
 }

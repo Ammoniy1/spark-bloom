@@ -41,7 +41,7 @@ export function CharacterView({
         source={characterImage(stage, emotion)}
         style={{ width, height }}
         resizeMode="contain"
-        accessibilityLabel={`Персонаж: ${STAGE_TITLE[stage]}, ${MOOD_RU[emotion]}`}
+        accessibilityLabel={`Companion: ${STAGE_TITLE[stage]}, ${MOOD_RU[emotion]}`}
       />
       {duck && (
         <Image
@@ -60,7 +60,7 @@ export function CharacterView({
   );
   if (!onPress) return body;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityHint="Открыть персонажа">
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityHint="Open companion">
       {body}
     </Pressable>
   );
@@ -122,7 +122,7 @@ function CharacterModal({ visible, onClose }: { visible: boolean; onClose: () =>
         style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(5,7,4,0.92)' }]}
         onPress={onClose}>
         <View style={styles.modal}>
-          <Pressable onPress={onClose} style={styles.close} hitSlop={12} accessibilityLabel="Закрыть">
+          <Pressable onPress={onClose} style={styles.close} hitSlop={12} accessibilityLabel="Close">
             <Icon name="close" color="#eef1ea" />
           </Pressable>
           <CharacterView height={330} stage={stage} emotion={emotion} />

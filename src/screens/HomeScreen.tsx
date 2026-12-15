@@ -26,8 +26,8 @@ export default function HomeScreen() {
       top={
         <TopBar
           title="Home"
-          left={{ icon: 'menu', label: 'Меню', onPress: () => nav.navigate('More', { section: undefined }) }}
-          right={{ icon: 'bell', label: 'Уведомления', onPress: () => nav.navigate('More', { section: 'settings' }) }}
+          left={{ icon: 'menu', label: 'Menu', onPress: () => nav.navigate('More', { section: undefined }) }}
+          right={{ icon: 'bell', label: 'Notifications', onPress: () => nav.navigate('More', { section: 'settings' }) }}
         />
       }>
       <View style={{ alignItems: 'center', gap: 6 }}>
@@ -61,7 +61,7 @@ export default function HomeScreen() {
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <View>
             <T v="big">{fmt(steps)}</T>
-            <T v="dim">Шагов сегодня · цель {fmt(goal)}</T>
+            <T v="dim">Steps today · goal {fmt(goal)}</T>
           </View>
           <T v="title" color={t.accent}>{Math.min(100, Math.round((steps / goal) * 100))}%</T>
         </View>
@@ -71,12 +71,12 @@ export default function HomeScreen() {
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <Card style={{ flex: 1, gap: 8 }}>
           <Icon name="flame" color={t.flame} fill={t.flame + '33'} />
-          <T v="mono">Серия</T>
+          <T v="mono">Streak</T>
           <T v="title">{daysShort(streak)}</T>
         </Card>
         <Card style={{ flex: 1, gap: 8 }} onPress={() => nav.navigate('Progress')}>
           <Icon name="diamond" color={t.accent} fill={t.accent + '33'} />
-          <T v="mono">До след. стадии</T>
+          <T v="mono">To next stage</T>
           <T v="title">{pct}%</T>
           <ProgressBar value={pct / 100} height={6} />
         </Card>

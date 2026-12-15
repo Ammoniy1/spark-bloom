@@ -38,7 +38,7 @@ export default function MoreScreen() {
     widgets: 'Widgets',
     settings: 'Settings',
     customize: 'Customize',
-    debug: 'Разработка',
+    debug: 'Developer',
   };
 
   const backToRoot = () => {
@@ -50,11 +50,11 @@ export default function MoreScreen() {
     return (
       <Screen top={<TopBar title="More" />}>
         <Card style={{ paddingVertical: 4 }}>
-          <Row icon="chat" title="Companion" value="Сообщения от Spark Bloom" onPress={() => setSection('companion')} />
+          <Row icon="chat" title="Companion" value="Messages from Spark Bloom" onPress={() => setSection('companion')} />
           <Divider />
-          <Row icon="widget" title="Widgets Preview" value="На главном экране" onPress={() => setSection('widgets')} />
+          <Row icon="widget" title="Widgets Preview" value="On your Home Screen" onPress={() => setSection('widgets')} />
           <Divider />
-          <Row icon="customize" title="Customize" value="Скоро" onPress={() => setSection('customize')} />
+          <Row icon="customize" title="Customize" value="Soon" onPress={() => setSection('customize')} />
           <Divider />
           <Row icon="settings" title="Settings" onPress={() => setSection('settings')} />
         </Card>
@@ -74,7 +74,7 @@ export default function MoreScreen() {
   }
 
   return (
-    <Screen top={<TopBar title={titles[section]} left={{ icon: 'back', label: 'Назад', onPress: backToRoot }} />}>
+    <Screen top={<TopBar title={titles[section]} left={{ icon: 'back', label: 'Back', onPress: backToRoot }} />}>
       {section === 'companion' && <CompanionSection />}
       {section === 'widgets' && <WidgetsSection />}
       {section === 'settings' && <SettingsSection />}
@@ -104,11 +104,11 @@ function CompanionSection() {
       </View>
       <Pressable onPress={() => setSettings({ messageTime: cycle(TIMES, time) })}>
         <T v="dim" style={{ textAlign: 'center' }}>
-          Каждый день в {time} · <T v="dim" color={t.accent}>Изменить</T>
+          Every day at {time} · <T v="dim" color={t.accent}>Change</T>
         </T>
       </Pressable>
       <Button
-        label="Поговорить с Bloom"
+        label="Talk to Bloom"
         onPress={() => {
           const list = PHRASES[emotion].filter(p => p !== phrase);
           setPhrase(list[Math.floor(Math.random() * list.length)]);
@@ -136,7 +136,7 @@ function WidgetsSection() {
       </View>
       <Card soft style={{ flexDirection: 'row', gap: 10 }}>
         <T v="dim" style={{ flex: 1 }}>
-          Долгое нажатие на главном экране → «Добавить виджет» → Spark Bloom.
+          Long-press your Home Screen → “Add Widget” → Spark Bloom.
         </T>
       </Card>
     </>
@@ -183,9 +183,9 @@ export function WidgetMock({ size }: { size: 's' | 'm' | 'l' }) {
         <View style={{ flex: 1, alignItems: 'center', gap: 10 }}>
           <CharacterView height={170} stage={stage} emotion={emotion} glow={false} />
           <View style={{ alignSelf: 'stretch', gap: 8 }}>
-            <Line icon="diamond" color={p.accent} text={`${fmt(steps)} шагов сегодня`} textColor={p.text} />
-            <Line icon="flame" color={p.flame} text={`${streak} дней подряд`} textColor={p.text} />
-            <Line icon="spark" color={p.accent} text={`${pct}% до след. стадии`} textColor={p.text} />
+            <Line icon="diamond" color={p.accent} text={`${fmt(steps)} steps today`} textColor={p.text} />
+            <Line icon="flame" color={p.flame} text={`${streak}-day streak`} textColor={p.text} />
+            <Line icon="spark" color={p.accent} text={`${pct}% to next stage`} textColor={p.text} />
           </View>
         </View>
       )}
@@ -217,9 +217,9 @@ function SettingsSection() {
 
   return (
     <>
-      <T v="mono">Дневная цель</T>
+      <T v="mono">Daily goal</T>
       <Card style={{ paddingVertical: 4 }}>
-        <Row icon="walk" title="Цель по шагам" value={fmt(s.goal)} onPress={() => setGoalOpen(o => !o)} />
+        <Row icon="walk" title="Step goal" value={fmt(s.goal)} onPress={() => setGoalOpen(o => !o)} />
         {goalOpen && (
           <View style={{ paddingBottom: 14 }}>
             <GoalEditor value={s.goal} onChange={s.setGoal} />
@@ -228,17 +228,17 @@ function SettingsSection() {
         <Divider />
         <Row
           icon="clock"
-          title="Цель по активности"
-          value={`${s.activityGoalMin} мин`}
+          title="Activity goal"
+          value={`${s.activityGoalMin} min`}
           onPress={() => s.setSettings({ activityGoalMin: cycle(ACTIVITY, s.activityGoalMin) })}
         />
       </Card>
 
-      <T v="mono">Уведомления</T>
+      <T v="mono">Notifications</T>
       <Card style={{ paddingVertical: 4 }}>
         <Row
           icon="bell"
-          title="Сообщения компаньона"
+          title="Companion messages"
           right={
             <Switch
               value={s.notificationsOn}
@@ -250,21 +250,21 @@ function SettingsSection() {
         <Divider />
         <Row
           icon="chat"
-          title="Время сообщения"
+          title="Message time"
           value={s.messageTime}
           onPress={() => s.setSettings({ messageTime: cycle(TIMES, s.messageTime) })}
         />
         <Divider />
         <Row
           icon="activity"
-          title="Шаги"
+          title="Steps"
           value={
             s.dataSource === 'manual'
-              ? 'Вручную'
+              ? 'Manual'
               : s.stepsStatus === 'denied'
-                ? 'Нет доступа — нажми'
+                ? 'No access — tap'
                 : s.stepsStatus === 'unavailable'
-                  ? 'Недоступно'
+                  ? 'Unavailable'
                   : stepsSourceName
           }
           onPress={() => {
@@ -277,36 +277,36 @@ function SettingsSection() {
         />
       </Card>
 
-      <T v="mono">Внешний вид</T>
+      <T v="mono">Appearance</T>
       <Segmented<ThemeName>
         value={s.theme}
         onChange={s.setTheme}
         options={[
-          { key: 'dark', label: 'Тёмная' },
-          { key: 'light', label: 'Светлая' },
+          { key: 'dark', label: 'Dark' },
+          { key: 'light', label: 'Light' },
         ]}
       />
 
-      <T v="mono">Данные</T>
+      <T v="mono">Data</T>
       <Button
         kind="danger"
-        label="Сбросить данные и выйти"
+        label="Reset data and sign out"
         onPress={() =>
-          Alert.alert('Сбросить всё?', 'Имя, цель, серия и шаги будут удалены.', [
-            { text: 'Отмена', style: 'cancel' },
-            { text: 'Сбросить', style: 'destructive', onPress: s.resetAll },
+          Alert.alert('Reset everything?', 'Your name, goal, streak and steps will be deleted.', [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Reset', style: 'destructive', onPress: s.resetAll },
           ])
         }
       />
 
-      <T v="mono">Прочее</T>
+      <T v="mono">Other</T>
       <Card style={{ paddingVertical: 4 }}>
         <Row
-          title="Конфиденциальность"
-          onPress={() => Alert.alert('Конфиденциальность', 'Политика появится перед публичным запуском.')}
+          title="Privacy"
+          onPress={() => Alert.alert('Privacy', 'The privacy policy will be published before the public launch.')}
         />
         <Divider />
-        <Row title="О Spark Bloom" value="1.0.0" />
+        <Row title="About Spark Bloom" value="1.0.0" />
       </Card>
     </>
   );

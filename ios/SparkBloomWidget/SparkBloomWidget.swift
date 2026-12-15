@@ -192,9 +192,9 @@ struct SparkBloomWidgetView: View {
     VStack(spacing: 10) {
       character(170)
       VStack(alignment: .leading, spacing: 8) {
-        line("diamond.fill", c.accent, "\(entry.steps.formatted(.number.locale(Locale(identifier: "ru_RU")))) шагов сегодня", c)
-        line("flame.fill", c.flame, "\(entry.streak) дней подряд", c)
-        line("sparkle", c.accent, "\(entry.pct)% до след. стадии", c)
+        line("diamond.fill", c.accent, "\(entry.steps.formatted(.number.locale(Locale(identifier: "en_US")))) steps today", c)
+        line("flame.fill", c.flame, "\(entry.streak)-day streak", c)
+        line("sparkle", c.accent, "\(entry.pct)% to next stage", c)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -228,7 +228,7 @@ struct SparkBloomWidget: Widget {
       SparkBloomWidgetView(entry: entry)
     }
     .configurationDisplayName("Spark Bloom")
-    .description("Твой компаньон на главном экране.")
+    .description("Your companion on your Home Screen.")
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }

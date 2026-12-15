@@ -28,7 +28,7 @@ export default function ProgressScreen() {
 
   const share = () =>
     Share.share({
-      message: `Я на стадии ${STAGE_TITLE[stage]} в Spark Bloom, серия ${streak} ${daysWord(streak)} подряд! ✨`,
+      message: `I’m at the ${STAGE_TITLE[stage]} stage in Spark Bloom with a ${streak}-day streak! ✨`,
     });
 
   return (
@@ -36,8 +36,8 @@ export default function ProgressScreen() {
       top={
         <TopBar
           title="Progress"
-          left={{ icon: 'back', label: 'Назад', onPress: () => nav.navigate('Home' as never) }}
-          right={{ icon: 'share', label: 'Поделиться', onPress: share }}
+          left={{ icon: 'back', label: 'Back', onPress: () => nav.navigate('Home' as never) }}
+          right={{ icon: 'share', label: 'Share', onPress: share }}
         />
       }>
       {/* Путь из 5 узлов */}
@@ -101,13 +101,13 @@ export default function ProgressScreen() {
           <CharacterView height={190} stage={stage} emotion={emotion} glow={false} onPress={open} />
         </View>
         <T v="display">{STAGE_TITLE[stage]}</T>
-        <T v="mono">{`Level ${getLevel(streak)} · серия ${streak} ${daysWord(streak)}`}</T>
+        <T v="mono">{`Level ${getLevel(streak)} · ${streak}-day streak`}</T>
         <T v="dim" style={{ textAlign: 'center' }}>{STAGE_DESC[stage]}</T>
       </View>
 
       <Card style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <T v="h2">{next ? `До ${STAGE_TITLE[next]}` : 'Максимальная стадия'}</T>
+          <T v="h2">{next ? `To ${STAGE_TITLE[next]}` : 'Max stage reached'}</T>
           <T v="h2" color={t.accent}>{Math.round(prog * 100)}%</T>
         </View>
         <ProgressBar value={prog} />
@@ -117,13 +117,13 @@ export default function ProgressScreen() {
       <Card soft style={{ flexDirection: 'row', gap: 12 }}>
         <Icon name="spark" color={t.accent} />
         <View style={{ flex: 1, gap: 4 }}>
-          <T v="h2">{next ? `Дальше: ${STAGE_TITLE[next]}` : 'Ты на вершине'}</T>
+          <T v="h2">{next ? `Next: ${STAGE_TITLE[next]}` : 'You’re at the top'}</T>
           <T v="dim">
             {next
               ? prog >= 0.75
-                ? 'Ты почти на пороге новой стадии!'
-                : `Нужно ${STAGE_THRESHOLDS[next] - streak} ${daysWord(STAGE_THRESHOLDS[next] - streak)} с выполненной целью. Продолжай в том же духе!`
-              : 'Держи серию, чтобы сияние не угасло.'}
+                ? 'You’re almost at the next stage!'
+                : `${STAGE_THRESHOLDS[next] - streak} more ${daysWord(STAGE_THRESHOLDS[next] - streak)} of hitting your goal. Keep it up!`
+              : 'Keep your streak going so the light never fades.'}
           </T>
         </View>
       </Card>
