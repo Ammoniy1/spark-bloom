@@ -8,6 +8,8 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Spark Bloom</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Spark Bloom считает твои шаги и отличает бег от ходьбы, чтобы компаньон рос и начислялись очки в батлах.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

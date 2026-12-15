@@ -3,7 +3,7 @@ import { Alert, View } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { Button, Card, Segmented, T } from '@/components/ui';
 import { fmt } from '@/lib/format';
-import { STAGE_TITLE, getEmotion, getStage, progressPct } from '@/lib/sparkLogic';
+import { STAGE_TITLE, getEmotion, getStage, pointsFor, progressPct } from '@/lib/sparkLogic';
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/theme/useTheme';
 import type { ThemeName } from '@/theme/tokens';
@@ -14,10 +14,20 @@ export default function DebugPanel() {
   const s = useAppStore();
   return (
     <>
+      <Segmented<'sensor' | 'manual'>
+        value={s.dataSource}
+        onChange={v => s.setSettings({ dataSource: v })}
+        options={[
+          { key: 'sensor', label: 'Настоящие шаги' },
+          { key: 'manual', label: 'Вручную' },
+        ]}
+      />
       <Card style={{ gap: 10 }}>
-        <T v="mono">Шаги сегодня</T>
+        <T v="mono">{s.dataSource === 'sensor' ? `Шаги сегодня · ${s.stepsStatus}` : 'Шаги сегодня · вручную'}</T>
         <T v="display">{fmt(s.steps)}</T>
+        <T v="dim">{`из них бег: ${fmt(s.runSteps)} · очки: ${pointsFor(s.steps, s.runSteps)}`}</T>
         <Slider
+          disabled={s.dataSource === 'sensor'}
           minimumValue={0}
           maximumValue={14000}
           step={200}

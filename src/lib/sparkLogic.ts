@@ -160,3 +160,59 @@ export const todayBars = (steps: number) => seededBars(steps + 7, 16, 6, 100);
 /** Декоративный XP на экране Progress. */
 export const xpFromProgress = (streak: number) =>
   Math.round(getStageProgress(streak) * 3000);
+
+// --- Реальные шаги: серия по истории ---
+
+export interface DayHistory {
+  steps: number;
+  runSteps: number;
+}
+
+/** Все локальные даты от from (включительно) до to (не включая). */
+export function datesBetween(fromISO: string, toISO: string): string[] {
+  const out: string[] = [];
+  const [y, m, d] = fromISO.split('-').map(Number);
+  const cur = new Date(y, m - 1, d);
+  for (let i = 0; i < 400; i++) {
+    const iso = todayISO(cur);
+    if (iso >= toISO) break;
+    out.push(iso);
+    cur.setDate(cur.getDate() + 1);
+  }
+  return out;
+}
+
+/**
+ * Смена дня по настоящей истории шагов: каждый прошедший день от lastActive до вчера
+ * с выполненной целью продлевает серию, день без цели (или без данных) обнуляет.
+ */
+export function advanceStreakWithHistory(
+  streak: number,
+  lastActiveISO: string | null,
+  today: string,
+  history: Record<string, DayHistory>,
+  goal: number,
+): number {
+  if (!lastActiveISO || lastActiveISO >= today) return streak;
+  let s = streak;
+  for (const d of datesBetween(lastActiveISO, today)) {
+    s = (history[d]?.steps ?? 0) >= goal ? Math.min(s + 1, STREAK_MAX) : 0;
+  }
+  return s;
+}
+
+// --- Очки батла ---
+
+export const POINTS = { walk: 1, run: 2, together: 3, per: 100 };
+
+/** Очки за день: ходьба ×1, бег ×2, совместная прогулка ×3 — за каждые 100 шагов. */
+export function pointsFor(steps: number, runSteps = 0, togetherSteps = 0): number {
+  const run = Math.min(runSteps, steps);
+  const together = Math.min(togetherSteps, steps - run);
+  const walk = steps - run - together;
+  return (
+    Math.floor(walk / POINTS.per) * POINTS.walk +
+    Math.floor(run / POINTS.per) * POINTS.run +
+    Math.floor(together / POINTS.per) * POINTS.together
+  );
+}

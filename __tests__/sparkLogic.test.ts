@@ -34,3 +34,21 @@ test('локальная дата и разница через переход н
   expect(daysBetween('2026-03-26', '2026-03-27')).toBe(1);
   expect(daysBetween('2026-10-24', '2026-10-25')).toBe(1);
 });
+
+import { advanceStreakWithHistory, datesBetween, pointsFor } from '../src/lib/sparkLogic';
+
+test('серия по истории шагов', () => {
+  const h = { '2026-12-12': { steps: 9000, runSteps: 0 }, '2026-12-13': { steps: 8500, runSteps: 0 }, '2026-12-14': { steps: 100, runSteps: 0 } };
+  expect(datesBetween('2026-12-12', '2026-12-15')).toEqual(['2026-12-12', '2026-12-13', '2026-12-14']);
+  expect(advanceStreakWithHistory(2, '2026-12-12', '2026-12-14', h, 8000)).toBe(4);
+  expect(advanceStreakWithHistory(2, '2026-12-12', '2026-12-15', h, 8000)).toBe(0);
+  expect(advanceStreakWithHistory(5, '2026-12-15', '2026-12-15', h, 8000)).toBe(5);
+  expect(datesBetween('2026-03-28', '2026-03-31').length).toBe(3);
+});
+
+test('очки', () => {
+  expect(pointsFor(1000)).toBe(10);
+  expect(pointsFor(1000, 500)).toBe(15);
+  expect(pointsFor(1000, 200, 300)).toBe(5 + 4 + 9);
+  expect(pointsFor(50, 0)).toBe(0);
+});

@@ -10,8 +10,11 @@ import {
   kcalFromSteps,
   kmFromSteps,
   monthDays,
+  pointsFor,
   todayBars,
+  todayISO,
   weekDays,
+  type DayHistory,
 } from '@/lib/sparkLogic';
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/theme/useTheme';
@@ -23,10 +26,21 @@ export default function ActivityScreen() {
   const nav = useNavigation();
   const { t } = useTheme();
   const steps = useAppStore(s => s.steps);
+  const runSteps = useAppStore(s => s.runSteps);
   const goal = useAppStore(s => s.goal);
+  const source = useAppStore(s => s.dataSource);
+  const history = useAppStore(s => s.history);
+  const real = source === 'sensor';
   const [period, setPeriod] = useState<Period>('day');
 
-  const days = period === 'week' ? weekDays(steps, goal) : period === 'month' ? monthDays(steps, goal) : [steps];
+  const days =
+    period === 'day'
+      ? [steps]
+      : real
+        ? lastDays(history, period === 'week' ? 7 : 30, steps)
+        : period === 'week'
+          ? weekDays(steps, goal)
+          : monthDays(steps, goal);
   const total = days.reduce((a, b) => a + b, 0);
   const avg = Math.round(total / days.length);
   const center = period === 'day' ? steps : avg;
@@ -39,7 +53,7 @@ export default function ActivityScreen() {
     period === 'day'
       ? { title: 'Шаги в течение дня', values: todayBars(steps), axis: ['0', '6', '12', '18', '24'], goal: undefined, last: false }
       : period === 'week'
-        ? { title: 'Шаги по дням недели', values: days, axis: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], goal, last: true }
+        ? { title: 'Шаги за 7 дней', values: days, axis: weekAxis(), goal, last: true }
         : { title: 'Шаги по дням месяца', values: days, axis: ['1', '10', '20', '30'], goal, last: true };
 
   return (
@@ -80,12 +94,28 @@ export default function ActivityScreen() {
           unit={period === 'month' ? 'ч' : 'мин'}
         />
       </View>
+      {period === 'day' && (
+        <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Split label="Ходьба" value={fmt(Math.max(0, steps - runSteps))} />
+          <Split label="Бег" value={fmt(runSteps)} />
+          <Split label="Очки" value={fmt(pointsFor(steps, runSteps))} accent />
+        </Card>
+      )}
       <Card style={{ gap: 14 }}>
         <T v="h2">{chart.title}</T>
         <Bars values={chart.values} height={130} axis={chart.axis} goal={chart.goal} highlightLast={chart.last} />
       </Card>
     </Screen>
   );
+
+  function Split({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+    return (
+      <View style={{ alignItems: 'center', flex: 1, gap: 4 }}>
+        <T v="title" color={accent ? t.accent : undefined}>{value}</T>
+        <T v="mono">{label}</T>
+      </View>
+    );
+  }
 
   function Stat({ icon, value, unit }: { icon: IconName; value: string; unit: string }) {
     return (
@@ -96,4 +126,29 @@ export default function ActivityScreen() {
       </Card>
     );
   }
+}
+
+const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+
+/** Подписи последних 7 дней, сегодня — последним. */
+function weekAxis(): string[] {
+  const out: string[] = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    out.push(WD[d.getDay()]);
+  }
+  return out;
+}
+
+/** Шаги за последние n дней из истории; сегодня — текущие. */
+function lastDays(history: Record<string, DayHistory>, n: number, today: number): number[] {
+  const out: number[] = [];
+  for (let i = n - 1; i >= 1; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    out.push(history[todayISO(d)]?.steps ?? 0);
+  }
+  out.push(today);
+  return out;
 }

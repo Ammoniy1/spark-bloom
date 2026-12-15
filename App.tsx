@@ -7,11 +7,13 @@ import { useTheme } from '@/theme/useTheme';
 import RootTabs from '@/navigation/RootTabs';
 import OnboardingScreen from '@/screens/OnboardingScreen';
 import { CharacterModalProvider } from '@/components/Character';
+import { useStepsSync } from '@/lib/useStepsSync';
 
 export default function App() {
   const hydrated = useAppStore(s => s.hydrated);
   const onboarded = useAppStore(s => s.onboarded);
   const { name, t } = useTheme();
+  useStepsSync();
 
   const navTheme = {
     ...(name === 'dark' ? DarkTheme : DefaultTheme),

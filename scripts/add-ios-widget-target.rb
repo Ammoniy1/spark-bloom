@@ -16,7 +16,7 @@ app = project.targets.find { |t| t.name == 'SparkBloom' } or abort('нет це�
 
 # --- приложение: мост + entitlements ---
 app_group = project.main_group.find_subpath('SparkBloom', true)
-%w[SparkBloomWidgetBridge.swift SparkBloomWidgetBridge.m].each do |f|
+%w[SparkBloomWidgetBridge.swift SparkBloomWidgetBridge.m SparkBloomSteps.swift SparkBloomSteps.m].each do |f|
   next if app.source_build_phase.files_references.any? { |r| r.path&.end_with?(f) }
   # в шаблоне RN группа SparkBloom без пути, файлы указаны как SparkBloom/<имя>
   ref = app_group.files.find { |r| r.path == "SparkBloom/#{f}" } || app_group.new_reference("SparkBloom/#{f}")
@@ -29,6 +29,7 @@ end
 app.build_configurations.each do |c|
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'SparkBloom/SparkBloom.entitlements'
   c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = APP_ID
+  c.build_settings['SWIFT_OBJC_BRIDGING_HEADER'] = 'SparkBloom/SparkBloom-Bridging-Header.h'
 end
 
 # --- цель виджета ---

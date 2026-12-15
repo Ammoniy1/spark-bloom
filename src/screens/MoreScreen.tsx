@@ -8,7 +8,9 @@ import Icon from '@/components/Icon';
 import { fmt } from '@/lib/format';
 import { STAGE_TITLE, progressPct } from '@/lib/sparkLogic';
 import { PHRASES } from '@/lib/texts';
-import { useAppStore, type DataSource } from '@/store/useAppStore';
+import { useAppStore } from '@/store/useAppStore';
+import { hasStepsSource, stepsSourceName } from '@/lib/steps';
+import { syncSteps } from '@/lib/useStepsSync';
 import { useTheme } from '@/theme/useTheme';
 import { themes, type ThemeName } from '@/theme/tokens';
 import type { TabParamList } from '@/navigation/RootTabs';
@@ -18,7 +20,6 @@ type Section = 'companion' | 'widgets' | 'settings' | 'debug';
 
 const TIMES = ['7:00', '8:00', '9:00', '10:00', '19:00', '20:00', '21:00'];
 const ACTIVITY = [30, 45, 60, 90, 120];
-const SOURCES: DataSource[] = ['Apple Health', 'Google Fit', 'Вручную'];
 const cycle = <T,>(arr: T[], v: T) => arr[(arr.indexOf(v) + 1) % arr.length];
 
 export default function MoreScreen() {
@@ -251,9 +252,23 @@ function SettingsSection() {
         <Divider />
         <Row
           icon="activity"
-          title="Источник данных"
-          value={s.dataSource}
-          onPress={() => s.setSettings({ dataSource: cycle(SOURCES, s.dataSource) })}
+          title="Шаги"
+          value={
+            s.dataSource === 'manual'
+              ? 'Вручную'
+              : s.stepsStatus === 'denied'
+                ? 'Нет доступа — нажми'
+                : s.stepsStatus === 'unavailable'
+                  ? 'Недоступно'
+                  : stepsSourceName
+          }
+          onPress={() => {
+            if (!hasStepsSource) return;
+            if (s.dataSource === 'manual') {
+              s.setSettings({ dataSource: 'sensor' });
+            }
+            syncSteps({ askPermission: true });
+          }}
         />
       </Card>
 
